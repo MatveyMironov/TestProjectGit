@@ -1137,6 +1137,7 @@ GameObject:
   - component: {fileID: 1968138657}
   - component: {fileID: 1968138656}
   - component: {fileID: 1968138659}
+  - component: {fileID: 1968138660}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1250,6 +1251,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameController: {fileID: 1136305966}
+  respawner: {fileID: 1968138660}
+--- !u!114 &1968138660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968138654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae1d8feb4aeaf4e40a161deec49bbeab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7893430070894039290
 PrefabInstance:
   m_ObjectHideFlags: 0
