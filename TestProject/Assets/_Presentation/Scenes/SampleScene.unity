@@ -669,7 +669,7 @@ GameObject:
   - component: {fileID: 1136305966}
   - component: {fileID: 1136305968}
   m_Layer: 0
-  m_Name: Game Starter
+  m_Name: Game Controller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -684,7 +684,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1136305965}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1f2bcd0bbe090e459b2b25eb12f58b1, type: 3}
+  m_Script: {fileID: 11500000, guid: 3bb25ec076d955c42940c8ebc953a695, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   flightController: {fileID: 1968138656}
@@ -715,7 +715,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a53573bf5db5fb3489e098649c1af97b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameStarter: {fileID: 1136305966}
+  gameController: {fileID: 1136305966}
 --- !u!1 &1148712910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1249,6 +1249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a154581c389beaa4c8afbe8ab31bedec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameController: {fileID: 1136305966}
 --- !u!1001 &7893430070894039290
 PrefabInstance:
   m_ObjectHideFlags: 0
