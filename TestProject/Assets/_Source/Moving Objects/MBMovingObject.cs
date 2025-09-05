@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
 public class MBMovingObject : MonoBehaviour
 {
     [SerializeField] private float verticalBorder;
@@ -10,29 +9,35 @@ public class MBMovingObject : MonoBehaviour
     [SerializeField] private float horizontalBorder;
     [SerializeField] private MBSpeedProvider _horizontalSpeedProvider;
 
-    private Rigidbody2D _rigidbody;
-
-    private void Start()
-    {
-        _rigidbody = GetComponent<Rigidbody2D>();
-
-        _rigidbody.linearVelocityY = verticalSpeed;
-    }
+    private bool _isMovingUp;
 
     private void Update()
     {
-        _rigidbody.linearVelocityX = _horizontalSpeedProvider.Speed;
+        Vector3 newPosition = Vector3.zero;
+        newPosition.x = Mathf.MoveTowards(transform.position.x, horizontalBorder, _horizontalSpeedProvider.Speed * Time.deltaTime);
 
-        if (transform.position.y >= verticalBorder)
+        if (_isMovingUp)
         {
-            _rigidbody.linearVelocityY = -verticalSpeed;
+            newPosition.y = Mathf.MoveTowards(transform.position.y, verticalBorder, verticalSpeed * Time.deltaTime);
+
+            if(transform.position.y == verticalBorder)
+            {
+                _isMovingUp = false;
+            }
         }
-        else if (transform.position.y <= -verticalBorder)
+        else
         {
-            _rigidbody.linearVelocityY = verticalSpeed;
+            newPosition.y = Mathf.MoveTowards(transform.position.y, -verticalBorder, verticalSpeed * Time.deltaTime);
+
+            if (transform.position.y == -verticalBorder)
+            {
+                _isMovingUp = true;
+            }
         }
 
-        if (transform.position.x <= horizontalBorder)
+        transform.position = newPosition;
+
+        if (transform.position.x == horizontalBorder)
         {
             Destroy(gameObject);
         }
