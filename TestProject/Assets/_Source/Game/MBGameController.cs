@@ -6,6 +6,7 @@ public class MBGameController : MonoBehaviour
     [SerializeField] private MBFlightController flightController;
     [SerializeField] private MBMovingObjectsSpawner movingKillersSpawner;
     [SerializeField] private MBMovingObjectsSpawner pointsSpawner;
+    [SerializeField] private MBPointsCollector pointsCollector;
     [SerializeField] private GameObject effectsObject;
 
     public bool IsGameStarted { get; private set; }
@@ -36,6 +37,7 @@ public class MBGameController : MonoBehaviour
         movingKillersSpawner.StopSpawningObjects();
         pointsSpawner.StopSpawningObjects();
         effectsObject.SetActive(false);
+        pointsCollector.ResetPoints();
 
         IsGameStarted = false;
         OnGameFinished?.Invoke();
