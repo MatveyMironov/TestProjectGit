@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class MBDyingObject : MonoBehaviour
 {
-    [SerializeField] private MBTriesController triesController;
+    [SerializeField] private MBGameController gameController;
     [SerializeField] private MBRespawner respawner;
 
     public void Die()
     {
-        triesController.SpendTry();
+        gameController.FinishGame();
         respawner.Respawn();
     }
 }
