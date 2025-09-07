@@ -19,6 +19,7 @@ public class MBMovingObject : MonoBehaviour
             return;
 
         Vector3 newPosition = Vector3.zero;
+
         newPosition.x = Mathf.MoveTowards(transform.position.x, horizontalBorder, _horizontalSpeedProvider.Speed * Time.deltaTime);
 
         if (_isMovingUp)

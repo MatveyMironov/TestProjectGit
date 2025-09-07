@@ -13,10 +13,6 @@ PrefabInstance:
       value: Moving Killer Variant
       objectReference: {fileID: 0}
     - target: {fileID: 4296503020526910933, guid: d7b485ae9339ff64998826e45dbe41f3, type: 3}
-      propertyPath: lowerBorder
-      value: -6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4296503020526910933, guid: d7b485ae9339ff64998826e45dbe41f3, type: 3}
       propertyPath: upperBorder
       value: 0
       objectReference: {fileID: 0}

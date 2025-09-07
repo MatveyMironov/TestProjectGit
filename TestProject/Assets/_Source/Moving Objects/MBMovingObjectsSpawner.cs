@@ -36,8 +36,6 @@ public class MBMovingObjectsSpawner : MonoBehaviour
     {
         int value = Random.Range(1, 101);
 
-        Debug.Log($"Value of {value} with chance {movingKillerCurrentChance}");
-
         if (value <= movingKillerCurrentChance)
         {
             SpawnObjectTypeWithChance();
