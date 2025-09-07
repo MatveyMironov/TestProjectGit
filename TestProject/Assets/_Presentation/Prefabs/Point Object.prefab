@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6396305662663812428}
   - component: {fileID: 3393775104984276464}
   - component: {fileID: 7307992777701126738}
+  - component: {fileID: 6672565997469866245}
   m_Layer: 0
   m_Name: Point Object
   m_TagString: Untagged
@@ -99,6 +100,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f1a5203f770fa745b0cc7a60b8bdcf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6672565997469866245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298061223325128720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d30339c8209c2942a8fd077d8863513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  movingObject: {fileID: 3393775104984276464}
+  chasingSpeed: 1
+  sencingDistance: 1
+  chasingDistance: 2
 --- !u!1 &4677955769046310615
 GameObject:
   m_ObjectHideFlags: 0
