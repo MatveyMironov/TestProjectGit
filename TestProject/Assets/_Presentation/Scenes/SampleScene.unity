@@ -5579,7 +5579,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 400, y: 50}
+  m_SizeDelta: {x: 1000, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &827529974
 MonoBehaviour:
@@ -5601,7 +5601,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press [Space] to play
+  m_text: Press [Space]/[LMB] to play
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5635,7 +5635,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -5712,6 +5712,7 @@ MonoBehaviour:
   flightController: {fileID: 1968138656}
   movingKillersSpawner: {fileID: 114702833}
   pointsSpawner: {fileID: 1223317489}
+  pointsCollector: {fileID: 1968138661}
   effectsObject: {fileID: 532085122}
 --- !u!4 &1136305967
 Transform:
@@ -6224,7 +6225,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 153ce03382347c24fa38bb5fb054851c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  constantSpeed: 3
+  constantSpeed: 5
 --- !u!4 &1733027063
 Transform:
   m_ObjectHideFlags: 0
