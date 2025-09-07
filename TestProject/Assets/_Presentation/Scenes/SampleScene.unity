@@ -119,6 +119,58 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &114702831
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 114702832}
+  - component: {fileID: 114702833}
+  m_Layer: 0
+  m_Name: Moving Killers Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &114702832
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114702831}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1288845559}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &114702833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114702831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a26232653f1d2a4198fdc5d1aebadce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnPositionX: 20
+  minDistance: 10
+  movingObjectPrefabs:
+  - {fileID: 4296503020526910933, guid: d7b485ae9339ff64998826e45dbe41f3, type: 3}
+  - {fileID: 868528110014155366, guid: 6b39957d22d5f5e48955a5e71464ec3e, type: 3}
+  movingObjectsRoot: {fileID: 114702832}
+  horizontalSpeedProvider: {fileID: 1733027062}
+  movingKillerDefaultChance: 5
 --- !u!1 &264721029
 GameObject:
   m_ObjectHideFlags: 0
@@ -5947,6 +5999,7 @@ Transform:
   - {fileID: 2071142633}
   - {fileID: 305969529}
   - {fileID: 1968138655}
+  - {fileID: 114702832}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1342309084

@@ -2,34 +2,39 @@ using UnityEngine;
 
 public class MBMovingObject : MonoBehaviour
 {
-    [SerializeField] private float verticalBorder;
     [SerializeField] private float verticalSpeed;
+    [SerializeField] private float upperBorder;
+    [SerializeField] private float lowerBorder;
 
     [Space]
     [SerializeField] private float horizontalBorder;
-    [SerializeField] private MBSpeedProvider _horizontalSpeedProvider;
+
+    private MBSpeedProvider _horizontalSpeedProvider;
 
     private bool _isMovingUp;
 
     private void Update()
     {
+        if (_horizontalSpeedProvider == null)
+            return;
+
         Vector3 newPosition = Vector3.zero;
         newPosition.x = Mathf.MoveTowards(transform.position.x, horizontalBorder, _horizontalSpeedProvider.Speed * Time.deltaTime);
 
         if (_isMovingUp)
         {
-            newPosition.y = Mathf.MoveTowards(transform.position.y, verticalBorder, verticalSpeed * Time.deltaTime);
+            newPosition.y = Mathf.MoveTowards(transform.position.y, upperBorder, verticalSpeed * Time.deltaTime);
 
-            if(transform.position.y == verticalBorder)
+            if(transform.position.y == upperBorder)
             {
                 _isMovingUp = false;
             }
         }
         else
         {
-            newPosition.y = Mathf.MoveTowards(transform.position.y, -verticalBorder, verticalSpeed * Time.deltaTime);
+            newPosition.y = Mathf.MoveTowards(transform.position.y, lowerBorder, verticalSpeed * Time.deltaTime);
 
-            if (transform.position.y == -verticalBorder)
+            if (transform.position.y == lowerBorder)
             {
                 _isMovingUp = true;
             }
@@ -41,5 +46,10 @@ public class MBMovingObject : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    public void Setup(MBSpeedProvider speedProvider)
+    {
+        _horizontalSpeedProvider = speedProvider;
     }
 }
