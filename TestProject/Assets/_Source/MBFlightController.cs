@@ -9,6 +9,7 @@ public class MBFlightController : MonoBehaviour
     private Rigidbody2D _rigidbody;
 
     public bool IsFlying { get; set; }
+    public bool IsAscending { get; set; }
 
     private void Start()
     {
@@ -20,7 +21,7 @@ public class MBFlightController : MonoBehaviour
         if (!IsFlying)
             return;
 
-        if (Input.GetKey(KeyCode.Space))
+        if (IsAscending)
         {
             _rigidbody.linearVelocityY += ascendAccelerartion * Time.deltaTime;
         }
