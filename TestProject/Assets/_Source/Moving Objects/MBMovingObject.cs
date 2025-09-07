@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class MBMovingObject : MonoBehaviour
@@ -12,6 +13,8 @@ public class MBMovingObject : MonoBehaviour
     private MBSpeedProvider _horizontalSpeedProvider;
 
     private bool _isMovingUp;
+
+    public event Action OnObjectDestroyed;
 
     private void Update()
     {
@@ -47,6 +50,11 @@ public class MBMovingObject : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    private void OnDestroy()
+    {
+        OnObjectDestroyed?.Invoke();
     }
 
     public void Setup(MBSpeedProvider speedProvider)

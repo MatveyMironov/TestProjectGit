@@ -4,6 +4,8 @@ using UnityEngine;
 public class MBGameController : MonoBehaviour
 {
     [SerializeField] private MBFlightController flightController;
+    [SerializeField] private MBMovingObjectsSpawner movingKillersSpawner;
+    [SerializeField] private MBMovingObjectsSpawner pointsSpawner;
 
     public bool IsGameStarted { get; private set; }
 
@@ -16,9 +18,10 @@ public class MBGameController : MonoBehaviour
             return;
 
         flightController.IsFlying = true;
+        movingKillersSpawner.StartSpawningObjects();
+        pointsSpawner.StartSpawningObjects();
 
         IsGameStarted = true;
-
         OnGameStarted?.Invoke();
     }
 
@@ -28,9 +31,10 @@ public class MBGameController : MonoBehaviour
             return;
 
         flightController.IsFlying = false;
+        movingKillersSpawner.StopSpawningObjects();
+        pointsSpawner.StopSpawningObjects();
 
         IsGameStarted = false;
-
         OnGameFinished?.Invoke();
     }
 }

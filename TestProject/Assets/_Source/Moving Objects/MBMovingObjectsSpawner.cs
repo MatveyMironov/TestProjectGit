@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class MBMovingObjectsSpawner : MonoBehaviour
@@ -15,20 +17,51 @@ public class MBMovingObjectsSpawner : MonoBehaviour
 
     private int movingKillerCurrentChance = 100;
 
+    private readonly List<MBMovingObject> _spawnedObjects = new();
     private MBMovingObject _lastSpawnedObject;
 
-    private void Update()
-    {
-        float distance = _currentDistance;
+    private Coroutine _spawningObjects;
 
-        if (_lastSpawnedObject != null)
+    public void StartSpawningObjects()
+    {
+        _spawningObjects = StartCoroutine(SpawningObjects());
+    }
+
+    public void StopSpawningObjects()
+    {
+        if (_spawningObjects != null)
         {
-            distance = spawnPositionX - _lastSpawnedObject.transform.position.x;
+            StopCoroutine(_spawningObjects);
         }
 
-        if (distance >= _currentDistance)
+        foreach (MBMovingObject movingObject in _spawnedObjects)
         {
-            SpawnObjectsWithChance();
+            if (movingObject != null)
+            {
+                Destroy(movingObject.gameObject);
+            }
+        }
+
+        _spawnedObjects.Clear();
+    }
+
+    private IEnumerator SpawningObjects()
+    {
+        while (true)
+        {
+            yield return null;
+
+            float distance = _currentDistance;
+
+            if (_lastSpawnedObject != null)
+            {
+                distance = spawnPositionX - _lastSpawnedObject.transform.position.x;
+            }
+
+            if (distance >= _currentDistance)
+            {
+                SpawnObjectsWithChance();
+            }
         }
     }
 
@@ -62,5 +95,13 @@ public class MBMovingObjectsSpawner : MonoBehaviour
     {
         _lastSpawnedObject = Instantiate(movingObjectPrefab, new Vector3(spawnPositionX, 0.0f, 0.0f), Quaternion.identity, movingObjectsRoot);
         _lastSpawnedObject.Setup(horizontalSpeedProvider);
+
+        _lastSpawnedObject.OnObjectDestroyed += RemoveObjectFromList;
+        _spawnedObjects.Add(_lastSpawnedObject);
+
+        void RemoveObjectFromList()
+        {
+            _spawnedObjects.Remove(_lastSpawnedObject);
+        }
     }
 }

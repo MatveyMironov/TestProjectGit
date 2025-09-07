@@ -5711,6 +5711,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   flightController: {fileID: 1968138656}
+  movingKillersSpawner: {fileID: 114702833}
+  pointsSpawner: {fileID: 1223317489}
 --- !u!4 &1136305967
 Transform:
   m_ObjectHideFlags: 0

@@ -7,8 +7,6 @@ public class MBDyingObject : MonoBehaviour
 
     public void Die()
     {
-        Debug.Log("I died");
-
         triesController.SpendTry();
         respawner.Respawn();
     }
