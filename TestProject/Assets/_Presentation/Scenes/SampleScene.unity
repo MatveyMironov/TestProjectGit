@@ -532,7 +532,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &532085123
 Transform:
   m_ObjectHideFlags: 0
@@ -708,7 +708,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0.5
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -761,7 +761,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -1462,7 +1462,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 10
+      scalar: 50
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -5712,6 +5712,7 @@ MonoBehaviour:
   flightController: {fileID: 1968138656}
   movingKillersSpawner: {fileID: 114702833}
   pointsSpawner: {fileID: 1223317489}
+  effectsObject: {fileID: 532085122}
 --- !u!4 &1136305967
 Transform:
   m_ObjectHideFlags: 0
