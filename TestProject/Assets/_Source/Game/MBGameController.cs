@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class MBGameController : MonoBehaviour
+public class MBGameController : MonoBehaviour, IGameController
 {
     [SerializeField] private MBFlightController flightController;
     [SerializeField] private MBMovingObjectsSpawner movingKillersSpawner;
@@ -9,37 +9,32 @@ public class MBGameController : MonoBehaviour
     [SerializeField] private MBPointsCollector pointsCollector;
     [SerializeField] private GameObject effectsObject;
 
-    public bool IsGameStarted { get; private set; }
-
-    public event Action OnGameStarted;
-    public event Action OnGameFinished;
-
-    public void StartGame()
+    private GameController _gameController;
+    private GameController GameController
     {
-        if (IsGameStarted)
-            return;
+        get
+        {
+            _gameController ??= new(flightController, movingKillersSpawner, pointsSpawner, pointsCollector, effectsObject);
 
-        flightController.IsFlying = true;
-        movingKillersSpawner.StartSpawningObjects();
-        pointsSpawner.StartSpawningObjects();
-        effectsObject.SetActive(true);
-
-        IsGameStarted = true;
-        OnGameStarted?.Invoke();
+            return _gameController;
+        }
     }
 
-    public void FinishGame()
+    public bool IsGameStarted => GameController.IsGameStarted;
+
+    public event Action OnGameStarted
     {
-        if (!IsGameStarted)
-            return;
-
-        flightController.IsFlying = false;
-        movingKillersSpawner.StopSpawningObjects();
-        pointsSpawner.StopSpawningObjects();
-        effectsObject.SetActive(false);
-        pointsCollector.ResetPoints();
-
-        IsGameStarted = false;
-        OnGameFinished?.Invoke();
+        add { GameController.OnGameStarted += value; }
+        remove { GameController.OnGameStarted -= value; }
     }
+
+    public event Action OnGameFinished
+    {
+        add { GameController.OnGameStarted += value; }
+        remove { GameController.OnGameStarted -= value; }
+    }
+
+    public void StartGame() => GameController.StartGame();
+
+    public void FinishGame() => GameController.FinishGame();
 }

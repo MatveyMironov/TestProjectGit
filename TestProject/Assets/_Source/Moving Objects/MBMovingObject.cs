@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using VContainer;
 
 public class MBMovingObject : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class MBMovingObject : MonoBehaviour
     [Space]
     [SerializeField] private float horizontalBorder;
 
-    private MBSpeedProvider _horizontalSpeedProvider;
+    [Inject] private MBSpeedProvider _horizontalSpeedProvider;
 
     private bool _isMovingUp;
 

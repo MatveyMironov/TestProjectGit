@@ -1,9 +1,10 @@
 using UnityEngine;
+using VContainer;
 
 public class MBDyingObject : MonoBehaviour
 {
-    [SerializeField] private MBGameController gameController;
-    [SerializeField] private MBRespawner respawner;
+    [Inject] private IGameController gameController;
+    [Inject] private RespawnController respawner;
 
     public void Die()
     {

@@ -1,13 +1,14 @@
 using UnityEngine;
+using VContainer;
 
 public class MBGameUI : MonoBehaviour
 {
-    [SerializeField] private MBGameController gameStarter;
+    [SerializeField, Inject] private IGameController gameController;
 
     private void Start()
     {
-        gameStarter.OnGameStarted += Hide;
-        gameStarter.OnGameFinished += Show;
+        gameController.OnGameStarted += Hide;
+        gameController.OnGameFinished += Show;
     }
 
     private void Hide()

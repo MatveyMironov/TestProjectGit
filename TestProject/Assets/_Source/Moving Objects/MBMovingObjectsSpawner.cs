@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 
 public class MBMovingObjectsSpawner : MonoBehaviour
 {
@@ -8,7 +9,8 @@ public class MBMovingObjectsSpawner : MonoBehaviour
     [SerializeField] private float minDistance;
     [SerializeField] private MBMovingObject[] movingObjectPrefabs = new MBMovingObject[0];
     [SerializeField] private Transform movingObjectsRoot;
-    [SerializeField] private MBSpeedProvider horizontalSpeedProvider;
+
+    [Inject] private MBSpeedProvider _speedProvider;
 
     private float _currentDistance;
 
@@ -94,7 +96,7 @@ public class MBMovingObjectsSpawner : MonoBehaviour
     private void SpawnObject(MBMovingObject movingObjectPrefab)
     {
         _lastSpawnedObject = Instantiate(movingObjectPrefab, new Vector3(spawnPositionX, 0.0f, 0.0f), Quaternion.identity, movingObjectsRoot);
-        _lastSpawnedObject.Setup(horizontalSpeedProvider);
+        _lastSpawnedObject.Setup(_speedProvider);
 
         _lastSpawnedObject.OnObjectDestroyed += RemoveObjectFromList;
         _spawnedObjects.Add(_lastSpawnedObject);

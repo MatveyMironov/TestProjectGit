@@ -1,20 +1,22 @@
 using TMPro;
 using UnityEngine;
+using VContainer;
 
 public class MBPointsDisplayer : MonoBehaviour
 {
-    [SerializeField] private MBPointsCollector pointsCollector;
     [SerializeField] private TextMeshProUGUI collectedPointsText;
+
+    [Inject] private MBPointsCollector _pointsCollector;
 
     private void Start()
     {
         DisplayCollectedPoints(0);
 
-        pointsCollector.OnPointsCountChanged += DisplayCollectedPoints;
+        _pointsCollector.OnPointsCountChanged += DisplayCollectedPoints;
     }
 
     private void DisplayCollectedPoints(int collectedPoints)
     {
-        collectedPointsText.text = pointsCollector.CollectedPoints.ToString();
+        collectedPointsText.text = _pointsCollector.CollectedPoints.ToString();
     }
 }
