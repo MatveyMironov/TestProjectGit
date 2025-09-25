@@ -27,4 +27,12 @@ public class BuildController
     {
         BuildPipeline.BuildPlayer(EditorBuildSettings.scenes, $"Builds/Android/{ProjectName}.exe", BuildTarget.Android, BuildOptions.None);
     }
+
+    [MenuItem("Build/WebGL")]
+    public static void BuildForWebGL()
+    {
+        BuildPipeline.BuildPlayer(EditorBuildSettings.scenes, $"Builds/WebGL/{ProjectName}.exe", BuildTarget.WebGL, BuildOptions.None);
+    }
+
+
 }
