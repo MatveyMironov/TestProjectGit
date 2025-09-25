@@ -13,11 +13,20 @@ public class MBInputListener : MonoBehaviour
     {
         bool hasInput = false;
 
-        foreach (var key in keyCodes)
+
+        if (Input.touchCount > 0)
         {
-            if (Input.GetKey(key))
+            hasInput = true;
+        }
+        else
+        {
+            foreach (var key in keyCodes)
             {
-                hasInput = true;
+                if (Input.GetKey(key))
+                {
+                    hasInput = true;
+                    break;
+                }
             }
         }
 
