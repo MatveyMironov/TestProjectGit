@@ -34,5 +34,13 @@ public class BuildController
         BuildPipeline.BuildPlayer(EditorBuildSettings.scenes, $"Builds/WebGL/{ProjectName}.exe", BuildTarget.WebGL, BuildOptions.None);
     }
 
-
+    [MenuItem("Build/Build All")]
+    public static void BuildAll()
+    {
+        BuildForWindows64();
+        //BuildForLinux64();
+        //BuildForMacOS();
+        //BuildForAndroid();
+        BuildForWebGL();
+    }
 }
